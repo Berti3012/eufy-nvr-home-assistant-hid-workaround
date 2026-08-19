@@ -1,0 +1,51 @@
+views:
+  - title: Eufy NVR
+    path: eufy-nvr
+    type: panel
+    cards:
+      - type: vertical-stack
+        cards:
+          - type: grid
+            columns: 5
+            square: false
+            cards:
+              - type: button
+                name: Doorbells
+                icon: mdi:doorbell-video
+                tap_action:
+                  action: call-service
+                  service: rest_command.eufy_nvr_klingeln
+              - type: button
+                name: North / West
+                icon: mdi:compass-northwest
+                tap_action:
+                  action: call-service
+                  service: rest_command.eufy_nvr_nord_west
+              - type: button
+                name: South / East
+                icon: mdi:compass-southeast
+                tap_action:
+                  action: call-service
+                  service: rest_command.eufy_nvr_sued_ost
+              - type: button
+                name: Garage
+                icon: mdi:garage-variant
+                tap_action:
+                  action: call-service
+                  service: rest_command.eufy_nvr_garage
+              - type: button
+                name: Rotation
+                icon: mdi:sync
+                tap_action:
+                  action: call-service
+                  service: rest_command.eufy_nvr_rotation_start
+                hold_action:
+                  action: call-service
+                  service: rest_command.eufy_nvr_rotation_stop
+
+          # Requires the WebRTC Camera custom card.
+          # Replace the address with your HDMI encoder RTSP URL.
+          - type: custom:webrtc-camera
+            url: rtsp://192.168.1.60:554/live/0
+            muted: true
+            background: true

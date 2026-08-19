@@ -1,0 +1,15 @@
+alias: CAMERA - Show Eufy doorbells on NVR
+description: Switch the Eufy NVR to the doorbell page when any configured doorbell rings
+mode: restart
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.doorbell_1_ringing
+    to: "on"
+  - trigger: state
+    entity_id: binary_sensor.doorbell_2_ringing
+    to: "on"
+  - trigger: state
+    entity_id: binary_sensor.doorbell_3_ringing
+    to: "on"
+actions:
+  - action: rest_command.eufy_nvr_doorbell

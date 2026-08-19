@@ -1,0 +1,30 @@
+# Add these entries under your existing `rest_command:` block.
+# Replace 192.168.1.50 with the IP address of your ESP32-S3.
+
+eufy_nvr_klingeln:
+  url: "http://192.168.1.50/page/klingeln"
+  method: GET
+
+eufy_nvr_nord_west:
+  url: "http://192.168.1.50/page/nord-west"
+  method: GET
+
+eufy_nvr_sued_ost:
+  url: "http://192.168.1.50/page/sued-ost"
+  method: GET
+
+eufy_nvr_garage:
+  url: "http://192.168.1.50/page/garage"
+  method: GET
+
+eufy_nvr_rotation_start:
+  url: "http://192.168.1.50/rotation/start"
+  method: GET
+
+eufy_nvr_rotation_stop:
+  url: "http://192.168.1.50/rotation/stop"
+  method: GET
+
+eufy_nvr_doorbell:
+  url: "http://192.168.1.50/doorbell"
+  method: GET
